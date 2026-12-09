@@ -87,7 +87,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
 
   let result: any
   try {
-    result = await env.AI.run('@cf/qwen/qwen1.5-14b-chat-awq', {
+    result = await env.AI.run('@cf/zai-org/glm-4.7-flash', {
       messages: [
         { role: 'system', content: system },
         { role: 'user', content: user },
@@ -96,12 +96,20 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       temperature: 0.7,
     })
   } catch (e) {
-    return json({ error: 'AI 生成失败（可能今日免费额度已耗尽），请稍后再试或用复制提示词。' }, 502)
+    const detail = e instanceof Error ? e.message.slice(0, 200) : String(e).slice(0, 200)
+    return json(
+      { error: 'AI 生成失败（可能今日免费额度已耗尽），请稍后再试或用复制提示词。', detail },
+      502,
+    )
   }
 
-  const output = String(result?.response ?? '').trim()
+  // 兼容两种返回结构：Workers AI 原生 result.response，
+  // 以及 OpenAI 兼容的 result.choices[0].message.content
+  const output = String(
+    result?.response ?? result?.choices?.[0]?.message?.content ?? '',
+  ).trim()
   if (!output) {
-    return json({ error: 'AI 没有返回内容，请重试。' }, 502)
+    return json({ error: 'AI 没有返回内容，请重试。', detail: 'empty response' }, 502)
   }
 
   if (env.RATE_KV) {
