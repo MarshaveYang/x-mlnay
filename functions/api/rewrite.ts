@@ -87,12 +87,12 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
 
   let result: any
   try {
-    result = await env.AI.run('@cf/zai-org/glm-4.7-flash', {
+    result = await env.AI.run('@cf/meta/llama-3.3-70b-instruct-fp8-fast', {
       messages: [
         { role: 'system', content: system },
         { role: 'user', content: user },
       ],
-      max_tokens: 1024,
+      max_tokens: 640,
       temperature: 0.7,
     })
   } catch (e) {
