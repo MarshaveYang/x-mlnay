@@ -76,7 +76,12 @@ export default function VideoTool() {
                         className="rounded-lg border border-[var(--green)] px-3 py-1.5 text-sm font-semibold text-[var(--deep)] transition hover:bg-[var(--green)] hover:text-white"
                       >
                         {v.width && v.height ? `${v.width}×${v.height}` : 'mp4'}
-                        {v.bitrate ? ` · ${Math.round(v.bitrate / 1000)} kbps` : ''} ↓
+                        {v.bitrate
+                          ? ` · ${Math.round(v.bitrate / 1000)} kbps`
+                          : m.variants.length === 1
+                            ? ' · 原画'
+                            : ''}{' '}
+                        ↓
                       </a>
                     ))}
                   </div>
