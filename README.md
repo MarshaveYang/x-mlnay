@@ -9,9 +9,9 @@ x.mlnay.com — mlnay 出海工具站的 X 工具分站。免费、无需登录�
 | X 视频 / 动图下载 | 贴推文链接，列各清晰度 mp4 直链 | Pages Function 调 X syndication 公开接口 |
 | 蓝V海报 | 推文生成分享图，多配色，可加标题/水印 | 浏览器 canvas；头像/配图走本站图片代理防跨域 |
 | 图片水印 | 上传图片加账号水印，位置/透明度/平铺 | 纯浏览器 canvas，不上传 |
-| AI 改写 | 爆文体/简洁/幽默/专业，目标字数可调；贴链接自动读原文 | Workers AI（Qwen1.5-14B）+ KV 限流 |
-| 账号速览 | 粉丝/关注/推文量/注册时间/认证 | fxtwitter 公开接口 |
-| 限流检查 | 启发式可见性检查，仅供参考 | fxtwitter + syndication 可见性 |
+| AI 改写 | 爆文体/简洁/幽默/专业，目标字数可调；贴链接自动读原文 | Workers AI（GLM-4.7-Flash）+ KV 限流 |
+| 账号速览 | 粉丝/关注/推文量/注册时间/认证 | X syndication 时间线（fxtwitter 兜底） |
+| 限流检查 | 启发式可见性检查，仅供参考 | syndication 时间线可见性 |
 
 AI 改写另有「复制提示词去自己的 AI」：生成调好的提示词一键复制，
 跳转 ChatGPT / Claude / DeepSeek，用自己的订阅不限次数。
@@ -64,7 +64,7 @@ npx wrangler pages dev dist --kv RATE_KV   # 前端 + Functions 一起跑
 
 ## 说明
 
-- 推文解析走 X 公开 syndication 接口，用户数据走 fxtwitter 公开接口，
+- 推文解析走 X 公开 syndication 接口，用户数据走 X syndication 时间线（fxtwitter 兜底），
   均为免密钥的公开数据；上游接口若变更，相应工具会返回中文错误提示。
 - 图片代理 `/api/img` 只允许 `pbs.twimg.com` / `video.twimg.com` / `abs.twimg.com`。
 - 本站与 X Corp. 无关。下载/海报请只用于你有权使用的内容，二次传播保留署名。
