@@ -47,7 +47,9 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     return json({ error: 'AI 服务尚未绑定，请站长在 Pages 设置里绑定 Workers AI（binding 名 AI）。' }, 503)
   }
 
-  const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown'
+  let ip = request.headers.get('CF-Connecting-IP') ?? 'unknown'
+  // IPv6 按 /64 前缀计数，防止同一用户轮换地址绕过限流
+  if (ip.includes(':')) ip = ip.split(':').slice(0, 4).join(':') + '::/64'
   const today = new Date().toISOString().slice(0, 10)
   const ipKey = `rw:${today}:${ip}`
   const globalKey = `rw:${today}:__global__`
