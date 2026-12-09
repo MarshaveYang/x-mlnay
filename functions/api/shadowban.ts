@@ -1,10 +1,10 @@
 // GET /api/shadowban?u=<username>
 // 启发式限流检查（简化版）：没有 X 官方 API，只能从公开可见性推断。
-// 检查项：账号是否存在、是否受保护、资料是否完整、近期活跃度、
-// 以及用 syndication 接口验证其推文是否可被公开读取。
+// 数据源：X syndication 时间线（fxtwitter 兜底，见 _xprofile.ts）。
+// 五项检查：账号存在、非受保护、最近推文可读、关注/粉丝结构、资料完整度。
 // 结论仅供参考，不代表 X 官方判定。
 
-import { fetchFxUser, normalizeUser } from './user'
+import { fetchProfile } from './_xprofile'
 
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -25,14 +25,14 @@ export const onRequestGet: PagesFunction = async ({ request }) => {
     return json({ error: '用户名不正确，请输入 @ 后面的那串字符。' }, 400)
   }
 
-  const raw = await fetchFxUser(u)
+  const profile = await fetchProfile(u)
   const checks: Check[] = []
 
-  if (!raw) {
+  if (!profile) {
     checks.push({
       label: '账号可见性',
       status: 'bad',
-      detail: '公开接口查不到这个账号：可能不存在、已注销、被冻结，或接口暂时不可用。',
+      detail: '公开接口查不到这个账号：可能不存在、已注销、被冻结、受保护，或接口暂时不可用。',
     })
     return json({
       username: u,
@@ -43,7 +43,7 @@ export const onRequestGet: PagesFunction = async ({ request }) => {
     })
   }
 
-  const user = normalizeUser(raw)
+  const user = profile.user
 
   checks.push({
     label: '账号可见性',
@@ -65,43 +65,29 @@ export const onRequestGet: PagesFunction = async ({ request }) => {
         },
   )
 
-  // 用 fxtwitter 拉一条最近推文，再用 syndication 验证公开可读性
-  let tweetCheck: Check = {
-    label: '推文公开可读性',
-    status: 'unknown',
-    detail: '没能取到最近推文样本，无法验证。',
-  }
-  try {
-    const res = await fetch(
-      `https://api.fxtwitter.com/2/profile/${encodeURIComponent(u)}/statuses?count=5`,
-      { headers: { 'user-agent': 'Mozilla/5.0 (compatible; mlnay-x/0.1)' } },
-    )
-    const data: any = res.ok ? await res.json().catch(() => null) : null
-    const first = data?.results?.find((t: any) => t?.id)
-    if (first?.id) {
-      const id = String(first.id)
-      const token = ((Number(id) / 1e15) * Math.PI).toString(36).replace(/(0+|\.)/g, '')
-      const syn = await fetch(
-        `https://cdn.syndication.twimg.com/tweet-result?id=${id}&token=${token}&lang=zh-cn`,
-        { headers: { 'user-agent': 'Mozilla/5.0 (compatible; mlnay-x/0.1)' } },
-      )
-      const synData: any = syn.ok ? await syn.json().catch(() => null) : null
-      if (synData && synData.__typename !== 'TweetTombstone' && synData.user) {
-        tweetCheck = {
-          label: '推文公开可读性',
-          status: 'ok',
-          detail: '最近推文能通过 X 公开嵌入接口读到，没有被整体屏蔽。',
-        }
-      } else {
-        tweetCheck = {
-          label: '推文公开可读性',
-          status: 'warn',
-          detail: '最近推文在公开嵌入接口里读不到，可能被限制可见性，建议换一条推文再测。',
-        }
-      }
+  // syndication 时间线里能读到最近推文，说明推文公开可见；
+  // 兜底数据源拿不到时间线时标 unknown，不误报。
+  let tweetCheck: Check
+  if (profile.tweetIds.length > 0) {
+    tweetCheck = {
+      label: '推文公开可读性',
+      status: 'ok',
+      detail: `最近 ${profile.tweetIds.length} 条推文能通过 X 公开嵌入时间线读到，没有被整体屏蔽。`,
     }
-  } catch {
-    /* 保持 unknown */
+  } else if (profile.source === 'syndication') {
+    tweetCheck = {
+      label: '推文公开可读性',
+      status: user.protected ? 'warn' : 'unknown',
+      detail: user.protected
+        ? '受保护账号的时间线对非粉丝不可读，属正常现象。'
+        : '公开时间线里没读到最近推文（可能长期未发推，或可见性受限），无法确证。',
+    }
+  } else {
+    tweetCheck = {
+      label: '推文公开可读性',
+      status: 'unknown',
+      detail: '主数据源暂时不可用，没能取到最近推文样本，无法验证。',
+    }
   }
   checks.push(tweetCheck)
 
