@@ -1,0 +1,19 @@
+# x.mlnay.com — Cloudflare Pages 配置
+# 部署方式：Pages 连接 GitHub 仓库自动构建（见 README）。
+# 本文件主要供本地 `wrangler pages dev` 使用；线上绑定也可在
+# Pages 项目 Settings → Bindings 里配置，效果相同。
+
+name = "mlnay-x"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-06-01"
+
+# Workers AI 绑定（AI 改写供能，免费额度内自动停）
+[ai]
+binding = "AI"
+
+# KV 绑定（AI 改写限流计数：每 IP 每天 2 次）
+# 先创建命名空间：npx wrangler kv namespace create RATE_KV
+# 把返回的 id 填到下面，并同步到 Pages 线上绑定。
+[[kv_namespaces]]
+binding = "RATE_KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
