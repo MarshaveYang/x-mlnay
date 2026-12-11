@@ -10,7 +10,7 @@ export function UserCard({ user }: { user: FxUser }) {
     ['获赞', user.likes],
   ]
   return (
-    <div className="mt-5 overflow-hidden rounded-xl border border-[var(--line)] bg-white/70">
+    <div className="mt-5 overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--sheet)]">
       {user.banner && <img src={user.banner} alt="" className="h-28 w-full object-cover" loading="lazy" />}
       <div className="p-5">
         <div className="flex items-center gap-3.5">

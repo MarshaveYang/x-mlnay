@@ -96,7 +96,7 @@ export default function WatermarkTool() {
     >
       <div className="grid gap-5 md:grid-cols-[1fr_360px]">
         <div className="space-y-4">
-          <label className="flex min-h-24 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-[var(--line)] bg-white/50 px-4 py-6 text-center transition hover:border-[var(--green)]">
+          <label className="flex min-h-24 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-[var(--line)] bg-[var(--sheet)] px-4 py-6 text-center transition hover:border-[var(--green)]">
             <span className="font-semibold text-[var(--deep)]">点击选择图片</span>
             <span className="text-sm text-[var(--muted)]">PNG / JPG 均可，原图不离开你的设备</span>
             <input
@@ -112,7 +112,7 @@ export default function WatermarkTool() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="@你的账号"
-              className="min-h-11 w-full rounded-lg border border-[var(--line)] bg-white/70 px-3.5 outline-none focus:border-[var(--green)]"
+              className="min-h-11 w-full rounded-lg border border-[var(--line)] bg-[var(--sheet)] px-3.5 outline-none focus:border-[var(--green)]"
             />
           </label>
           <div>
@@ -125,8 +125,8 @@ export default function WatermarkTool() {
                   onClick={() => setPos(p.key)}
                   className={`rounded-lg border px-3.5 py-1.5 text-sm font-medium transition disabled:opacity-40 ${
                     pos === p.key && !tile
-                      ? 'border-[var(--deep)] bg-[var(--deep)] text-[var(--paper)]'
-                      : 'border-[var(--line)] bg-white/60 hover:border-[var(--green)]'
+                      ? 'border-[var(--accent)] font-semibold text-[var(--accent)] underline underline-offset-4'
+                      : 'border-[var(--line)] bg-[var(--sheet)] hover:border-[var(--green)]'
                   }`}
                 >
                   {p.label}
@@ -136,8 +136,8 @@ export default function WatermarkTool() {
                 onClick={() => setTile(!tile)}
                 className={`rounded-lg border px-3.5 py-1.5 text-sm font-medium transition ${
                   tile
-                    ? 'border-[var(--deep)] bg-[var(--deep)] text-[var(--paper)]'
-                    : 'border-[var(--line)] bg-white/60 hover:border-[var(--green)]'
+                    ? 'border-[var(--accent)] font-semibold text-[var(--accent)] underline underline-offset-4'
+                    : 'border-[var(--line)] bg-[var(--sheet)] hover:border-[var(--green)]'
                 }`}
               >
                 平铺满图
@@ -155,18 +155,18 @@ export default function WatermarkTool() {
               step={0.05}
               value={opacity}
               onChange={(e) => setOpacity(Number(e.target.value))}
-              className="w-full accent-[#2f5d43]"
+              className="w-full accent-[#365343]"
             />
           </label>
           <button
             onClick={save}
             disabled={!img}
-            className="min-h-11 rounded-lg border-[1.5px] border-[var(--deep)] bg-[var(--deep)] px-5 font-semibold text-[var(--paper)] transition hover:bg-[var(--green)] disabled:opacity-40"
+            className="min-h-11 rounded-full bg-[var(--btn-light-bg)] px-5 font-semibold text-[var(--ink)] transition hover:text-[var(--accent)] disabled:opacity-40"
           >
             下载带水印图片
           </button>
         </div>
-        <div className="flex min-h-48 items-start justify-center rounded-xl border border-[var(--line)] bg-white/40 p-3">
+        <div className="flex min-h-48 items-start justify-center rounded-xl border border-[var(--line)] bg-[var(--sheet)] p-3">
           {img ? (
             <canvas ref={canvasRef} className="max-h-[480px] w-auto max-w-full rounded-lg" />
           ) : (

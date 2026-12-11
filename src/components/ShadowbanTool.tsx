@@ -20,7 +20,7 @@ interface Result {
 
 const ICON = { ok: '✓', warn: '!', bad: '✕', unknown: '?' }
 const COLOR = {
-  ok: 'bg-[#2f5d43] text-white',
+  ok: 'bg-[#365343] text-white',
   warn: 'bg-[#9a520a] text-white',
   bad: 'bg-[#b3261e] text-white',
   unknown: 'bg-[#8a8f84] text-white',
@@ -68,10 +68,10 @@ export default function ShadowbanTool() {
           <p
             className={`rounded-xl px-4 py-3 font-bold ${
               result.level === 'ok'
-                ? 'bg-[#2f5d4318] text-[var(--deep)]'
+                ? 'bg-[#36534318] text-[var(--deep)]'
                 : result.level === 'warn'
-                  ? 'bg-[#9a520a18] text-[#7a4108]'
-                  : 'bg-[#b3261e14] text-[#8c1d18]'
+                  ? 'bg-[#9a520a18] text-[var(--warn)]'
+                  : 'bg-[#b3261e14] text-[var(--red)]'
             }`}
           >
             @{result.username}：{result.verdict}

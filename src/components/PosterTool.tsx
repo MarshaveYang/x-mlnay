@@ -219,8 +219,8 @@ export default function PosterTool() {
                     onClick={() => setTheme(k)}
                     className={`rounded-lg border px-3.5 py-1.5 text-sm font-medium transition ${
                       theme === k
-                        ? 'border-[var(--deep)] bg-[var(--deep)] text-[var(--paper)]'
-                        : 'border-[var(--line)] bg-white/60 hover:border-[var(--green)]'
+                        ? 'border-[var(--accent)] font-semibold text-[var(--accent)] underline underline-offset-4'
+                        : 'border-[var(--line)] bg-[var(--sheet)] hover:border-[var(--green)]'
                     }`}
                   >
                     {THEMES[k].label}
@@ -234,7 +234,7 @@ export default function PosterTool() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="给海报加一句标题"
-                className="min-h-11 w-full rounded-lg border border-[var(--line)] bg-white/70 px-3.5 outline-none focus:border-[var(--green)]"
+                className="min-h-11 w-full rounded-lg border border-[var(--line)] bg-[var(--sheet)] px-3.5 outline-none focus:border-[var(--green)]"
               />
             </label>
             <label className="block">
@@ -243,19 +243,19 @@ export default function PosterTool() {
                 value={watermark}
                 onChange={(e) => setWatermark(e.target.value)}
                 placeholder="@你的账号"
-                className="min-h-11 w-full rounded-lg border border-[var(--line)] bg-white/70 px-3.5 outline-none focus:border-[var(--green)]"
+                className="min-h-11 w-full rounded-lg border border-[var(--line)] bg-[var(--sheet)] px-3.5 outline-none focus:border-[var(--green)]"
               />
             </label>
             <button
               onClick={save}
-              className="min-h-11 rounded-lg border-[1.5px] border-[var(--deep)] bg-[var(--deep)] px-5 font-semibold text-[var(--paper)] transition hover:bg-[var(--green)]"
+              className="min-h-11 rounded-full bg-[var(--btn-light-bg)] px-5 font-semibold text-[var(--ink)] transition hover:text-[var(--accent)]"
             >
               下载 PNG 海报
             </button>
           </div>
           <canvas
             ref={canvasRef}
-            className="w-full self-start rounded-xl border border-[var(--line)] shadow-sm"
+            className="w-full self-start rounded-xl border border-[var(--line)]"
           />
         </div>
       )}

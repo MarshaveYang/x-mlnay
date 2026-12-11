@@ -100,7 +100,7 @@ export default function RewriteTool() {
         rows={6}
         maxLength={4000}
         placeholder="粘贴要改写的正文，或者贴一条推文链接（自动读取原文）…"
-        className="w-full rounded-lg border border-[var(--line)] bg-white/70 px-3.5 py-3 outline-none placeholder:text-[var(--muted)]/70 focus:border-[var(--green)] focus:ring-2 focus:ring-[#2f5d4333]"
+        className="w-full rounded-lg border border-[var(--line)] bg-[var(--sheet)] px-3.5 py-3 outline-none placeholder:text-[var(--muted)]/70 focus:border-[var(--green)] focus:ring-2 focus:ring-[#36534333]"
       />
       <div className="mt-4 flex flex-wrap items-end gap-x-6 gap-y-4">
         <div>
@@ -113,8 +113,8 @@ export default function RewriteTool() {
                 onClick={() => setStyle(s.key)}
                 className={`rounded-lg border px-3.5 py-1.5 text-sm font-medium transition ${
                   style === s.key
-                    ? 'border-[var(--deep)] bg-[var(--deep)] text-[var(--paper)]'
-                    : 'border-[var(--line)] bg-white/60 hover:border-[var(--green)]'
+                    ? 'border-[var(--accent)] font-semibold text-[var(--accent)] underline underline-offset-4'
+                    : 'border-[var(--line)] bg-[var(--sheet)] hover:border-[var(--green)]'
                 }`}
               >
                 {s.label}
@@ -131,7 +131,7 @@ export default function RewriteTool() {
             step={20}
             value={length}
             onChange={(e) => setLength(Number(e.target.value))}
-            className="w-44 accent-[#2f5d43]"
+            className="w-44 accent-[#365343]"
           />
         </label>
       </div>
@@ -140,7 +140,7 @@ export default function RewriteTool() {
         <button
           onClick={run}
           disabled={busy}
-          className="min-h-11 rounded-lg border-[1.5px] border-[var(--deep)] bg-[var(--deep)] px-5 font-semibold text-[var(--paper)] transition hover:bg-[var(--green)] disabled:cursor-wait disabled:opacity-60"
+          className="min-h-11 rounded-full bg-[var(--btn-light-bg)] px-5 font-semibold text-[var(--ink)] transition hover:text-[var(--accent)] disabled:cursor-wait disabled:opacity-60"
         >
           {busy ? '改写中…' : '免费改写'}
         </button>
@@ -152,12 +152,12 @@ export default function RewriteTool() {
       {err && <ErrorNote msg={err} />}
 
       {result && (
-        <div className="mt-5 rounded-xl border border-[var(--line)] bg-white/70 p-4">
+        <div className="mt-5 rounded-xl border border-[var(--line)] bg-[var(--sheet)] p-4">
           <p className="whitespace-pre-wrap leading-relaxed">{result}</p>
           <div className="mt-3 flex items-center gap-3">
             <button
               onClick={copyResult}
-              className="rounded-lg border border-[var(--green)] px-3.5 py-1.5 text-sm font-semibold text-[var(--deep)] transition hover:bg-[var(--green)] hover:text-white"
+              className="rounded-lg border border-[var(--green)] px-3.5 py-1.5 text-sm font-semibold text-[var(--deep)] transition hover:text-[var(--accent)]"
             >
               复制结果
             </button>
@@ -168,7 +168,7 @@ export default function RewriteTool() {
         </div>
       )}
 
-      <div className="mt-6 rounded-xl border border-dashed border-[var(--line)] bg-white/40 p-4">
+      <div className="mt-6 rounded-xl border border-dashed border-[var(--line)] bg-[var(--sheet)] p-4">
         <p className="font-semibold text-[var(--deep)]">用自己的 AI 改写（不限次数）</p>
         <p className="mt-1 text-sm text-[var(--muted)]">
           已经订阅了 ChatGPT / Claude / DeepSeek？复制我们调好的提示词，粘贴过去就是同样的改写效果，模型还更强。
@@ -176,7 +176,7 @@ export default function RewriteTool() {
         <div className="mt-3 flex flex-wrap gap-2">
           <button
             onClick={copyPrompt}
-            className="rounded-lg border border-[var(--green)] px-3.5 py-1.5 text-sm font-semibold text-[var(--deep)] transition hover:bg-[var(--green)] hover:text-white"
+            className="rounded-lg border border-[var(--green)] px-3.5 py-1.5 text-sm font-semibold text-[var(--deep)] transition hover:text-[var(--accent)]"
           >
             复制提示词
           </button>
@@ -190,7 +190,7 @@ export default function RewriteTool() {
               href={href}
               target="_blank"
               rel="noreferrer"
-              className="rounded-lg border border-[var(--line)] bg-white/60 px-3.5 py-1.5 text-sm font-medium transition hover:border-[var(--green)]"
+              className="rounded-lg border border-[var(--line)] bg-[var(--sheet)] px-3.5 py-1.5 text-sm font-medium transition hover:border-[var(--green)]"
             >
               打开 {label} ↗
             </a>

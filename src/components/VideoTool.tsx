@@ -50,7 +50,7 @@ export default function VideoTool() {
             <ErrorNote msg="这条推文里没有视频或动图（只有文字/图片）。图片可以长按或右键直接保存原图。" />
           )}
           {tweet.media.map((m, i) => (
-            <div key={i} className="mt-4 rounded-xl border border-[var(--line)] bg-white/60 p-4">
+            <div key={i} className="mt-4 rounded-xl border border-[var(--line)] bg-[var(--sheet)] p-4">
               <div className="flex flex-wrap items-start gap-4">
                 {m.poster && (
                   <img
@@ -73,7 +73,7 @@ export default function VideoTool() {
                         target="_blank"
                         rel="noreferrer"
                         download
-                        className="rounded-lg border border-[var(--green)] px-3 py-1.5 text-sm font-semibold text-[var(--deep)] transition hover:bg-[var(--green)] hover:text-white"
+                        className="rounded-lg border border-[var(--green)] px-3 py-1.5 text-sm font-semibold text-[var(--deep)] transition hover:text-[var(--accent)]"
                       >
                         {v.width && v.height ? `${v.width}×${v.height}` : 'mp4'}
                         {v.bitrate

@@ -1,29 +1,52 @@
 @import 'tailwindcss';
 
-:root {
-  --paper: #f8f4ea;
-  --ink: #1d2620;
-  --green: #2f5d43;
-  --deep: #1c3b2a;
-  --amber: #9a520a;
-  --muted: color-mix(in srgb, var(--ink) 72%, var(--paper));
-  --line: color-mix(in srgb, var(--ink) 18%, var(--paper));
-  --sheet: #fffdf6;
-  --grid: #e8e0cc;
+/* mlnay 设计系统定版：极简 + 黑夜双主题 + 磨砂顶底栏（与主站/博客/VPS 同 token） */
+:root{
+  --bg:#ffffff; --ink:#111111; --muted:#6b6b6b; --line:#e5e5e5;
+  --accent:#365343; --bar:rgba(255,255,255,.72); --btn-light-bg:#f2f2f2;
+  --red:#c0392b; --warn:#9a520a;
+  --paper:var(--bg); --deep:var(--ink); --green:var(--accent);
+  --amber:var(--warn); --sheet:#fafafa;
 }
-
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  color: var(--ink);
-  background-color: var(--paper);
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 28px 28px;
-  font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
-  font-size: 15px;
-  line-height: 1.6;
+[data-theme='dark']{
+  --bg:#0a0a0a; --ink:#f5f5f5; --muted:#a3a3a3; --line:#262626;
+  --accent:#9db8a4; --bar:rgba(10,10,10,.72); --btn-light-bg:#262626;
+  --red:#e57373; --warn:#e0a458; --sheet:#141414;
 }
-::selection { background: #7fb08a66; }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans SC',system-ui,sans-serif;
+  font-size:15px;line-height:1.6;transition:background .2s,color .2s}
+::selection{background:#36534333}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+input,textarea,select{color:var(--ink)}
+.wrap{width:calc(100% - 40px);max-width:720px;margin-inline:auto}
+.topbar{position:sticky;top:0;z-index:20;background:var(--bar);
+  backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;padding-block:10px}
+.brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.brand img{width:28px;height:28px;border-radius:6px;display:block}
+.brand b{font-size:17px;font-weight:600;letter-spacing:-.02em}
+.brand span{font-size:14px;color:var(--muted)}
+.theme-toggle{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:999px}
+.theme-toggle button{all:unset;cursor:pointer}
+.theme-toggle i{display:grid;place-items:center;width:30px;height:24px;border-radius:999px;color:var(--muted);font-style:normal}
+.theme-toggle i svg{width:15px;height:15px}
+.theme-toggle i.on{background:var(--ink);color:var(--bg)}
+.bottombar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bar);
+  backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
+  border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);max-width:720px;margin-inline:auto}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 10px;
+  font-size:12px;color:var(--muted);text-decoration:none}
+.tabs a svg{width:20px;height:20px}
+.tabs a.on{color:var(--accent);font-weight:600}
+footer{margin-top:64px;padding-bottom:120px}
+footer .motto{font-size:22px;color:var(--ink);font-weight:700}
+footer p{margin-top:10px;font-size:14px;color:var(--muted)}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
